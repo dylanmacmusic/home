@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name | Music Production &amp; Engineering</title>
+<script>document.documentElement.classList.add("js");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&family=Antonio:wght@400&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: "Retro Flower";
+  src: local("Retro Flower"), local("Retro Flower Regular"), local("RetroFlower-Regular"),
+       url("fonts/RetroFlower-Regular.woff2") format("woff2"),
+       url("fonts/RetroFlower-Regular.otf") format("opentype"),
+       url("fonts/Shooting-Star.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --bg: #0a0a0b; --ink: #eceef0; --muted: #a0a5ad; --line: #3a3d42; --accent: #9db0ff;
+  --accent-ink: #0a0a0b; --ph1: #3a4166; --ph2: #26282c; color-scheme: dark;
+  --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Retro Flower", "Antonio", "Arial Narrow", sans-serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; overflow-x: clip; min-height: 100vh; background-color: var(--bg); background-image: linear-gradient(180deg, #050506 0%, #17181a 30%, #34363a 100%); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 52rem; margin: 0 auto; padding: 0 1.5rem; }
+
+header { padding: 1.5rem 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.brand { grid-column: 2; font-family: var(--display); font-size: 1.5rem; font-weight: 400; letter-spacing: 0; }
+.brand img { display: block; height: 8rem; width: auto; max-width: 100%; }
+header a { text-decoration: none; }
+header nav { grid-column: 3; justify-self: end; display: flex; justify-content: flex-end; gap: 1.5rem; color: var(--muted); }
+header nav a:hover { color: var(--ink); text-decoration: underline; }
+
+.hero { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0; will-change: opacity, transform; }
+h1 { margin: 0 0 1.5rem; font-family: var(--display); font-size: clamp(3rem, 11vw, 6rem); line-height: 1; font-weight: 400; letter-spacing: 0; }
+h1 img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.intro { margin: 0; font-size: 1.25rem; color: var(--muted); }
+.btn { display: inline-block; padding: 0.75rem 1.25rem; border-radius: 4px; background: var(--accent); color: var(--accent-ink); font-weight: 500; text-decoration: none; }
+.btn:hover { opacity: 0.88; }
+
+section { padding: 3.5rem 0; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 1.5rem; font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+
+.release { display: grid; grid-template-columns: 12rem 1fr 12rem; gap: 1.5rem; align-items: center; text-align: center; padding: 0; }
+.release + .release { margin-top: 1rem; }
+.stage { position: relative; clip-path: inset(0 -100vw); }
+#work { position: relative; }
+section h2, .release, .about, .contact, .social { position: relative; z-index: 1; }
+.work-layer { position: absolute; left: calc(50% - 50vw); width: 100vw; height: 0; z-index: 0; pointer-events: none; will-change: transform; }
+.work-layer .layer-img { position: absolute; width: 12rem; height: auto; aspect-ratio: 1 / 1; }
+.work-layer .left { left: 3vw; }
+.work-layer .right { right: 3vw; }
+.js .release > img { visibility: hidden; }
+.release:first-of-type { padding-top: 0; }
+.cover { align-self: center; width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: 4px; object-fit: cover; background: linear-gradient(135deg, var(--ph1), var(--ph2)); }
+.release h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.125rem; line-height: 1.3; }
+.tracklist { align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 2.07rem; }
+.top { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0.2rem 0.75rem; }
+.credit { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.3; }
+.links { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; font-weight: 500; font-size: 0.95rem; line-height: 1.3; }
+.links a:hover { color: var(--accent); }
+
+.about { max-width: 36rem; margin: 0 auto; text-align: center; }
+.about + .about { margin-top: 1rem; }
+.contact { font-size: 1.5rem; font-weight: 700; text-align: center; }
+.social { display: flex; justify-content: center; gap: 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--muted); }
+.social a:hover { color: var(--ink); }
+footer { padding: 2rem 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+#work h2, #about h2, #mission h2, #contact h2 { text-align: center; }
+@media (max-width: 40rem) {
+  .release { grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .release > img:first-child { justify-self: end; max-width: 12rem; }
+  .release > img:last-child { justify-self: start; max-width: 12rem; }
+  .release > div { grid-column: 1 / -1; order: 3; }
+  .release + .release { margin-top: 2.5rem; }
+  .js .release > img { visibility: visible; }
+  .work-layer { display: none; }
+  header { grid-template-columns: 1fr; justify-items: center; gap: 1rem; }
+  .brand { grid-column: 1; }
+  header nav { grid-column: 1; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <main id="top">
+    <div class="hero">
+      <!-- Swap in your PNG: save it as images/title.png in your repo. Until then the text shows. -->
+      <h1><img src="images/dylanmacname.png" alt="Dylan Mac" onerror="this.replaceWith(this.alt)"></h1>
+      <p class="intro">Engineer, Producer, Musician</p>
+    </div>
+
+    <header>
+      <a class="brand" href="#work"><img src="images/dylanmacname.png" alt="Dylan Mac" onerror="this.replaceWith(this.alt)"></a>
+      <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </header>
+
+    <div class="stage">
+    <section id="work">
+      <h2>Selected Works</h2>
+      <!-- Each .release: left image, two tracks in the middle, right image. Copy an .item to add a track. -->
+      <article class="release">
+        <img class="cover" src="images/IMG_6471.JPG" alt="" width="72" height="72">
+        <div class="tracklist">
+          <div class="item">
+            <h3><em>ARBORWAY</em> - TABARNAK</h3>
+            <p class="credit">Engineering, Mixing. 2026</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2UIEHGyPR0trFrFBUudoVg?utm_source=generator&si=e6750e3e561c40be" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+          <div class="item">
+            <h3><em>CRABNECK</em> - CRABNECK</h3>
+            <p class="credit">Production, Engineering, Mixing, Guitar, Vocals. 2026</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/18crUk4HrxcFWI0iXrK4vO?utm_source=generator&si=13650634f9f54b87" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+        </div>
+        <img class="cover" src="images/P101128.JPEG" alt="" width="72" height="72">
+      </article>
+      <article class="release">
+        <img class="cover" src="images/IMG_6174.PNG" alt="" width="72" height="72">
+        <div class="tracklist">
+          <div class="item">
+            <h3><em>PAPER SPIRALS</em> - FIRE ESCAPE!</h3>
+            <p class="credit">Engineering. 2025</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0lQY83vecMcFuzhC5k5HI1?utm_source=generator&si=de8cc9d6d4054e23" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+          <div class="item">
+            <h3><em>LANDSCAPE IS THE ONLY THING THAT NEVER CHANGES</em> - COMMUNITY BREAKFAST</h3>
+            <p class="credit">Production, Engineering, Mixing, Guitar. 2023</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/18hfk2eJD94uB80j1IPrwZ?utm_source=generator&si=de7c0e6c6bb84475" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+        </div>
+        <img class="cover" src="images/IMG_5053.jpg" alt="" width="72" height="72">
+      </article>
+      <article class="release">
+        <img class="cover" src="images/IMG_5595.jpg" alt="" width="72" height="72">
+        <div class="tracklist">
+          <div class="item">
+            <h3><em>KARNER BLUE</em> - LUPINE</h3>
+            <p class="credit">Assistant Engineer. 2026</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/3XO4s9wyJfGptUvmbO26iR?utm_source=generator&si=1013b7040e5d4804" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+          <div class="item">
+            <h3><em>HAPPY MART</em> - TABARNAK</h3>
+            <p class="credit">Engineer, Mixing. 2024</p>
+            <p class="links"><iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/6bR8OADGyNCsdyY05UJPEV?utm_source=generator&si=ad949bb12a564e38" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></p>
+          </div>
+        </div>
+        <img class="cover" src="images/Adobe-Express-file.jpg" alt="" width="72" height="72">
+      </article>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p class="about">Dylan Mac is a musician, audio engineer, mixer, and producer based out of Boston, Massachusetts. Dylan currently studies at Berklee College of Music for Music Production and Engineering (‘27), and spends much of his time recording artists around New England between school, his home studio (Arborland), and more. He focuses on allowing artists' visions to grow through his support, guidance and hospitality in order to foster an environment to give those artists a space to truely express themselves.</p>
+      <p class="about">Dylan's work stretches from producing punk bands, experimental pop, back to singer songwriter. He also plays guitar and sings in his indie rock band, Crabneck.</p>
+    </section>
+
+    <section id="mission">
+      <h2>Mission Statement</h2>
+      <p class="about">My name is Dylan Mac, I am a guitarist, songwriter, and audio engineer born and raised in Burlington, Vermont - I currently live in Boston, Massachusetts. Growing up in Burlington I was surrounded by a unique artist community throughout my young adult years, and I was taught by my future mentors about the idea of sound. I’ve interpreted sound as having no meaning, and that art in the form of music is putting sound together to create some sort of meaning or story. Recording music captures those sounds, and as audio engineers, producers, and mixers, it is up to us to make sure that the story does get lost in translation from the artist to the listener. Whether it is staring at a computer screen, watching a cassette tape wind, or watching a VU meter, the visualization and ability to manipulate sound is hypnotizing. This is what attracted me to both be an artist myself and an engineer for others.</p>
+      <p class="about">My art is based on my observations of other people and events. My storytelling is based on my interpretation and my opinions - though this is not always true, some of my music is all based around a sentence I thought was funny. How I arrange these songs is completely separate from the meaning of the words - a sad song can sound happy, and vice versa. Playing in a band is also essential to my process, and many arrangements are based on the collective ideas of a group. In Burlington, many musicians in the scene are focused on creating music they themselves enjoy, and no one is taking themselves too seriously. In a city like Boston, and going to a school like Berklee, many relationships feel very transactional, which inhibits the artistic process. Burlington differs, where everyone feels like they want to be your friend. This mentality is definitely reflected in my art where I try not to take myself or others too seriously - I also get many lyrical and melodic ideas from my inspirations like Neil Young and Dinosaur Jr.</p>
+      <p class="about">My personal work is currently producing, recording, and mixing an album for a band called Tabarnak from Burlington, along with writing and recording music for my band, Crabneck. Most of time currently is spent in school, Berklee College of Music, where I am studying music production and engineering, and the projects I am currently working on for school involve fully producing and mixing individual songs for an artist named John Lapolla. For my current and future projects, I am consistently pushing myself out of my comfort zone to experiment with new recording techniques, use new technology, and write music in familiar and new styles with old and new techniques. My past experiences are a toolkit I use daily to create a base in my projects for what I do know, which allows me to try things I don’t.</p>
+    </section>
+
+    <section id="contact">
+      <h2>CONTACT</h2>
+      <p class="contact"><a href="mailto:dylanm0324@gmail.com" target="_blank" rel="noopener noreferrer">Email</a></p>
+      <ul class="social">
+
+        <li><a href="https://instagram.com/d._macc" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.linkedin.com/in/dylan-mac-b31044338" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="2026Resume_DylanMac.pdf" download="Dylan Mac Resume.pdf">Resume</a></li>
+      </ul>
+    </section>
+    </div>
+  </main>
+
+  <footer>&copy; <span id="y">2026</span> Dylan Mac</footer>
+</div>
+<script>
+document.getElementById("y").textContent = new Date().getFullYear();
+
+// Fade the opening name and description out as the visitor scrolls down
+var hero = document.querySelector(".hero");
+var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var introGone = false;
+function fadeHero() {
+  if (introGone) return;
+  var h = hero.offsetHeight;
+  if (window.scrollY >= h - 1) {
+    // The visitor has reached Selected work: remove the intro so they can't scroll back up to it
+    introGone = true;
+    hero.style.display = "none";
+    window.scrollTo({ top: Math.max(0, window.scrollY - h), behavior: "instant" });
+    return;
+  }
+  var p = Math.min(1, window.scrollY / (window.innerHeight * 0.5));
+  hero.style.opacity = String(1 - p);
+  hero.style.transform = calm ? "" : "translateY(" + (-24 * p) + "px)";
+}
+window.addEventListener("scroll", fadeHero, { passive: true });
+fadeHero();
+
+// Work images: spaced further apart than the text, and they scroll slower than it
+var work = document.getElementById("work");
+var layer = document.createElement("div");
+layer.className = "work-layer";
+layer.setAttribute("aria-hidden", "true");
+var PITCH = 20;  // rem between images (the text rows are 13rem apart)
+var SPEED = 0.6; // images move at 60% of the scroll speed
+var releases = work.querySelectorAll(".release");
+Array.from({ length: 5 }, function (_, i) { return releases[i % releases.length]; }).forEach(function (rel, i) {
+  [rel.firstElementChild, rel.lastElementChild].forEach(function (img, side) {
+    var c = img.cloneNode(false);
+    c.className = "cover layer-img " + (side ? "right" : "left");
+    c.style.top = (i * PITCH) + "rem";
+    layer.appendChild(c);
+  });
+});
+var stage = document.querySelector(".stage");
+function placeLayer() { layer.style.top = (work.offsetTop + work.querySelector(".release").offsetTop) + "px"; }
+placeLayer();
+stage.appendChild(layer);
+function driftWork() {
+  if (calm) return;
+  var r = stage.getBoundingClientRect();
+  var offset = (1 - SPEED) * (window.innerHeight / 2 - (r.top + r.height / 2));
+  layer.style.transform = "translateY(" + offset.toFixed(1) + "px)";
+}
+window.addEventListener("scroll", driftWork, { passive: true });
+window.addEventListener("resize", placeLayer);
+driftWork();
+</script>
+</body>
+</html>
